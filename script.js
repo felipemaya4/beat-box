@@ -198,10 +198,14 @@ document.querySelectorAll('.key').forEach(keyDiv => {
 
     // 1. Abrir Modal de Sonido
     if (soundSelectBtn) {
-        soundSelectBtn.addEventListener('click', (e) => {
+        const openModalHandler = (e) => {
+            e.preventDefault(); // Evitar comportamientos extraños en móvil
             e.stopPropagation(); // Evitar que suene la tecla
             openSoundModal(keyCode);
-        });
+        };
+
+        soundSelectBtn.addEventListener('click', openModalHandler);
+        soundSelectBtn.addEventListener('touchstart', openModalHandler, { passive: false });
     }
 
     // 3. Ajustar Slider
