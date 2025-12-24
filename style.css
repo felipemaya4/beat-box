@@ -1,0 +1,345 @@
+body {
+    background: #1a1a1a;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.main-container {
+    width: 95%;
+    max-width: 900px;
+    text-align: center;
+}
+
+h1 {
+    margin: 1rem 0;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.highlight {
+    color: #ffc600;
+}
+
+/* --- CONTROLES SUPERIORES --- */
+.controls-container {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.transport,
+.sub-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.btn:disabled {
+    background: #444;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rec {
+    background: #ff4136;
+}
+
+.rec.active {
+    background: #ff0000;
+    animation: pulseRed 1s infinite;
+}
+
+.stop {
+    background: #aaaaaa;
+    color: black;
+}
+
+.play {
+    background: #2ecc40;
+}
+
+.play.active {
+    border: 2px solid white;
+    box-shadow: 0 0 10px #2ecc40;
+}
+
+.config {
+    background: #39cccc;
+    color: #000;
+}
+
+.config.active {
+    background: #001f3f;
+    color: white;
+    border: 1px solid #39cccc;
+}
+
+.metronome-box {
+    background: #000;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #444;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.metronome-box input[type="number"] {
+    width: 50px;
+    background: #333;
+    color: white;
+    border: none;
+    text-align: center;
+    border-radius: 4px;
+}
+
+#status {
+    color: #ffc600;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
+
+/* --- GRID DE TECLAS --- */
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 10px;
+}
+
+.key {
+    background: rgba(0, 0, 0, 0.4);
+    border: 3px solid #333;
+    border-radius: 8px;
+    padding: 1.5rem 0.5rem;
+    transition: all 0.07s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+kbd {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.sound {
+    font-size: 0.7rem;
+    color: #ffc600;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.playing {
+    transform: scale(0.96);
+    border-color: #ffc600;
+    box-shadow: 0 0 15px #ffc600;
+    background: rgba(255, 198, 0, 0.1);
+}
+
+/* --- MODO EDICIÓN (CONFIGURACIÓN) --- */
+.settings-panel {
+    display: none;
+    /* Oculto por defecto */
+    width: 100%;
+    margin-top: 15px;
+    border-top: 1px solid #555;
+    padding-top: 10px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Solo se muestra si el body tiene la clase edit-mode */
+body.edit-mode .settings-panel {
+    display: flex;
+}
+
+body.edit-mode .key {
+    background: #112;
+    border-color: #39cccc;
+    height: auto;
+}
+
+body.edit-mode .key:active {
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- ACTIONS RAPIDAS --- */
+.quick-actions {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 10;
+}
+
+.custom-file-upload {
+    display: block;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.custom-file-upload:hover {
+    background: rgba(255, 198, 0, 0.3);
+}
+
+.custom-file-upload:active {
+    background: rgba(255, 198, 0, 0.6);
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.start-slider {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* ANIMACIONES */
+@keyframes pulseRed {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE (Móvil) */
+@media (max-width: 600px) {
+    .keys {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .key {
+        padding: 2rem 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .controls-container {
+        padding: 10px;
+    }
+}
+
+/* --- MODAL --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    border: 1px solid #555;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #ffc600;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+#soundSearch {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background: #111;
+    color: white;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.sound-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: 1px solid #444;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.sound-option {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #333;
+    transition: background 0.2s;
+    text-align: left;
+}
+
+.sound-option:hover {
+    background: #39cccc;
+    color: black;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}

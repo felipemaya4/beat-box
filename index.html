@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Streamer Beat Box PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+        <h1>beat<span class="highlight">box</span>.js</h1>
+
+        <div class="controls-container">
+            <div class="transport">
+                <button id="recBtn" class="btn rec">🔴 REC</button>
+                <button id="stopBtn" class="btn stop" disabled>⬛ STOP</button>
+                <button id="playBtn" class="btn play" disabled>▶️ LOOP</button>
+            </div>
+
+            <div class="sub-controls">
+                <div class="metronome-box">
+                    <label><input type="checkbox" id="metroToggle"> Metrónomo</label>
+                    <div class="bpm-control">
+                        <input type="number" id="bpmInput" value="120" min="60" max="240">
+                        <span>BPM</span>
+                    </div>
+                </div>
+
+                <button id="configBtn" class="btn config">⚙️ EDITAR</button>
+            </div>
+
+            <div id="status">Listo para tocar</div>
+        </div>
+
+        <div class="keys">
+            <div data-key="65" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>A</kbd><span class="sound">Clap</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="83" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>S</kbd><span class="sound">Hi-Hat</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="68" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>D</kbd><span class="sound">Kick</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="70" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>F</kbd><span class="sound">Openhat</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="71" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>G</kbd><span class="sound">Boom</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="72" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>H</kbd><span class="sound">Ride</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="74" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>J</kbd><span class="sound">Snare</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="75" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>K</kbd><span class="sound">Tom</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <!-- Nuevas Teclas Z-M -->
+            <div data-key="90" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>Z</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="88" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>X</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="67" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>C</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="86" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>V</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="66" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>B</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="78" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>N</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+
+            <div data-key="77" class="key">
+                <div class="quick-actions">
+                    <div class="custom-file-upload btn-sound-select" title="Cambiar sonido">
+                        📂
+                    </div>
+                </div>
+                <kbd>M</kbd><span class="sound">Empty</span>
+                <div class="settings-panel">
+                    <input type="range" min="0" max="2" step="0.05" value="0" class="start-slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio data-key="65" src="sounds/clap-808.wav"></audio>
+    <audio data-key="83" src="sounds/hihat-808.wav"></audio>
+    <audio data-key="68" src="sounds/kick-808.wav"></audio>
+    <audio data-key="70" src="sounds/openhat-808.wav"></audio>
+    <audio data-key="71" src="sounds/kick-heavy.wav"></audio>
+    <audio data-key="72" src="sounds/ride-acoustic01.wav"></audio>
+    <audio data-key="74" src="sounds/snare-808.wav"></audio>
+    <audio data-key="75" src="sounds/tom-808.wav"></audio>
+    <!-- Nuevos Audios Vacios -->
+    <audio data-key="90" src=""></audio>
+    <audio data-key="88" src=""></audio>
+    <audio data-key="67" src=""></audio>
+    <audio data-key="86" src=""></audio>
+    <audio data-key="66" src=""></audio>
+    <audio data-key="78" src=""></audio>
+    <audio data-key="77" src=""></audio>
+
+    <!-- MODAL -->
+    <div id="soundModal" class="modal">
+        <div class="modal-content">
+            <h2>Seleccionar Sonido</h2>
+            <input type="text" id="soundSearch" placeholder="Buscar sonido...">
+            <div id="soundList" class="sound-list">
+                <!-- JS populates this -->
+            </div>
+            <div class="modal-footer">
+                <button id="uploadCustomBtn" class="btn config">📂 Más sonidos...</button>
+                <button id="closeModalBtn" class="btn stop">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIDDEN GLOBAL INPUT -->
+    <input type="file" id="globalFileInput" accept="audio/*,.mp3,.wav" style="display: none;">
+
+    <script src="soundList.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
